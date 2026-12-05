@@ -1,0 +1,24 @@
+name: usb_serial_terminal
+description: USB serial terminal for Android and Windows.
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: '>=3.13.5 <4.0.0'
+  flutter: '>=3.47.7'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  usb_host_proxy:
+    git:
+      url: https://github.com/j0x6A/usb_host_proxy.git
+      ref: v0.7.2
+  usb_host_proxy_serial_port_extension:
+    path: ..
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

@@ -24,6 +24,9 @@ enum SerialPortFlowControl {
   rtsCts,
   xonXoff,
   dsrDtr,
+
+  /// Leaves the device's flow control as configured.
+  unchanged,
 }
 
 class SerialPortConfig {

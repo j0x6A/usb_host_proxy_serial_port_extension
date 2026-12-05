@@ -1,17 +1,39 @@
-class SerialPortException implements Exception {
-  const SerialPortException(this.message, {this.cause});
+/// Categories of failures detected by a serial port driver.
+enum SerialPortErrorType {
+  /// An argument failed the driver's validation.
+  argument,
 
-  final String message;
+  /// The operation requires a different port or pipe state.
+  state,
 
-  final Object? cause;
+  /// The adapter or device cannot apply the requested operation or setting.
+  unsupported,
 
-  @override
-  String toString() => 'SerialPortException: $message';
+  /// A transfer result or policy response violates the driver's requirements.
+  protocol,
 }
 
-class SerialPortDisconnectedException extends SerialPortException {
-  const SerialPortDisconnectedException(super.message, {super.cause});
+/// A failure detected by the serial port driver.
+class SerialPortException implements Exception {
+  const SerialPortException(
+    this.message, {
+    required this.type,
+    this.value = 0,
+    required this.source,
+  });
+
+  final SerialPortErrorType type;
+
+  /// Diagnostic text for the failure.
+  final String message;
+
+  /// The numeric diagnostic identified by [source], or zero when absent.
+  final int value;
+
+  /// The operation and diagnostic origin. Use this to interpret [value].
+  final String source;
 
   @override
-  String toString() => 'SerialPortDisconnectedException: $message';
+  String toString() =>
+      'SerialPortException(${type.name}, $source, $value): $message';
 }

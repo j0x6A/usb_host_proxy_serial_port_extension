@@ -1,6 +1,12 @@
 name: usb_host_proxy_serial_port_extension
-description: Backend-neutral public API contracts for serial port communication.
-version: 0.1.0
+description: Serial port drivers for applications using usb_host_proxy.
+version: 0.2.0
 
 environment:
-  sdk: '>=3.0.0 <4.0.0'
+  sdk: '>=3.13.5 <4.0.0'
+
+dependencies:
+  usb_host_proxy:
+    git:
+      url: https://github.com/j0x6A/usb_host_proxy.git
+      ref: v0.7.2
