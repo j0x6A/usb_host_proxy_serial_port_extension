@@ -1,6 +1,7 @@
 name: usb_host_proxy_serial_port_extension
 description: Serial port drivers for applications using usb_host_proxy.
-version: 0.2.0
+version: 0.2.1
+publish_to: none
 
 environment:
   sdk: '>=3.13.5 <4.0.0'

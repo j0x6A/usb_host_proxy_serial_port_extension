@@ -172,7 +172,7 @@ class GenericSerialPort implements SerialPort {
     final unread = _unread!;
     final count = maxBytes < unread.length ? maxBytes : unread.length;
     _unread = count == unread.length ? null : Uint8List.sublistView(unread, count);
-    return Uint8List.fromList(Uint8List.sublistView(unread, 0, count));
+    return unread.sublist(0, count);
   }
 
   void _discardBufferedInput() => _unread = null;
